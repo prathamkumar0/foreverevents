@@ -1,0 +1,151 @@
+{
+  "eventConfig": {
+    "eventName": "Jingle Bell Rock 1.0",
+    "presenters": "Feliz Foundation & Events Forever",
+    "tagline": "Feliz Foundation & Events Forever Present — Music · Dance · Food",
+    "description": "Celebrate Christmas Night in Juhu, Mumbai at Jingle Bell Rock 1.0. Featuring two live bands, a dedicated geodesic DJ stage dome, an expansive illuminated dance floor, VIP canopy seating, bar & food counters, and an expected celebration crowd of 2,500 guests.",
+    "eventDate": "25 Dec 2026",
+    "eventTime": "7:30 PM Onwards",
+    "countdownIso": "2026-12-25T19:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "currency": "INR",
+    "venueName": "JVPD Grounds",
+    "venueAddress": "Military Rd, Next to Rithumbura College, Juhu, Mumbai 400 049",
+    "city": "Mumbai",
+    "country": "India",
+    "expectedCrowd": "Approx. 2,500 Guests",
+    "brochurePdfUrl": "/assets/aistudio/brochure_2.0__2__7ba589a7.pdf",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=JVPD+Grounds+Military+Rd+Next+to+Rithumbura+College+Juhu+Mumbai+400049",
+    "contactNumber": "[ORGANIZER CONTACT NUMBER]",
+    "contactEmail": "[ORGANIZER CONTACT EMAIL]",
+    "instagramUrl": "[INSTAGRAM URL]",
+    "logoUrl": "/assets/aistudio/WhatsApp_Image_2026-11-23_at_2.07.47_PM_d90ea478.jpeg",
+    "taxPercent": 18,
+    "platformFeeInr": 49,
+    "artists": [
+      {
+        "id": "art-imperial",
+        "name": "The Imperial",
+        "role": "Live Band",
+        "description": "High-energy multi-piece live band performing classic hits, rock anthems, and festive crowd favorites on the Main Stage."
+      },
+      {
+        "id": "art-route96",
+        "name": "Route 96",
+        "role": "Live Band",
+        "description": "Signature live ensemble bringing rich vocal harmonies, contemporary grooves, and Christmas celebration energy."
+      },
+      {
+        "id": "art-desmond",
+        "name": "Desmond Olivera",
+        "role": "Host | Performer",
+        "description": "Charismatic emcee and live stage performer guiding the evening festivities, spot prizes, and midnight celebrations."
+      },
+      {
+        "id": "art-willie",
+        "name": "DJ Willie Almeida",
+        "role": "DJ Set",
+        "description": "Headline DJ spinning high-energy party sets and club remixes inside the illuminated DJ Stage Dome."
+      }
+    ],
+    "highlights": [
+      {
+        "id": "hl-music",
+        "title": "Live Bands & DJ Stage Dome",
+        "description": "Main Stage performances by The Imperial and Route 96 paired with DJ Willie Almeida inside the illuminated geodesic DJ Stage Dome.",
+        "iconKey": "music"
+      },
+      {
+        "id": "hl-dance",
+        "title": "Central Illuminated Dance Floor",
+        "description": "Expansive open-air LED dance floor positioned directly in front of the Main Stage for 2,500 guests.",
+        "iconKey": "sparkles"
+      },
+      {
+        "id": "hl-food",
+        "title": "Festive Bar & Food Counters",
+        "description": "Dedicated bar pavilion, multiple food counters, and full on-site kitchen serving festive starters, beverages, and dinner options.",
+        "iconKey": "utensils"
+      },
+      {
+        "id": "hl-vip",
+        "title": "VIP Canopy & Table Seating",
+        "description": "Elevated VIP canopy zones flanking the dance floor plus organized general round-table seating.",
+        "iconKey": "tree"
+      },
+      {
+        "id": "hl-host",
+        "title": "Hosted Entertainment & Spot Prizes",
+        "description": "Hosted live by Desmond Olivera with interactive audience moments, live performances, and festive spot prizes.",
+        "iconKey": "gift"
+      },
+      {
+        "id": "hl-access",
+        "title": "Dual-Gate Entry & QR Verification",
+        "description": "Smooth crowd management through Main Gate and Gate 2 at JVPD Grounds with instant QR pass scanning.",
+        "iconKey": "camera"
+      }
+    ],
+    "schedule": [
+      {
+        "id": "sch-1",
+        "time": "7:30 PM",
+        "title": "Gates Open (Main Gate & Gate 2)",
+        "description": "QR ticket verification, VIP canopy & general seating check-in, and welcome hospitality at JVPD Grounds."
+      },
+      {
+        "id": "sch-2",
+        "time": "8:00 PM",
+        "title": "Opening Set & Host Welcome — Desmond Olivera",
+        "description": "Festive opening showcase, bar & food counters active, and warm-up sets across the main grounds."
+      },
+      {
+        "id": "sch-3",
+        "time": "8:45 PM",
+        "title": "Live Band Showcase — Route 96",
+        "description": "Live full-band performance on the Main Stage as the central dance floor comes alive."
+      },
+      {
+        "id": "sch-4",
+        "time": "10:00 PM",
+        "title": "Headline Live Band — The Imperial",
+        "description": "High-voltage live set, Christmas night celebrations, and festive spot prizes hosted by Desmond Olivera."
+      },
+      {
+        "id": "sch-5",
+        "time": "11:15 PM Onwards",
+        "title": "DJ Dome Takeover — DJ Willie Almeida",
+        "description": "High-energy Christmas night dance session through the late evening celebration."
+      }
+    ],
+    "sponsorshipTiers": [],
+    "sponsorBrandingPerks": [],
+    "updatedAt": "2026-11-23T08:47:23.120Z"
+  },
+  "ticketCategories": [
+    {
+      "id": "couple-entry",
+      "name": "Couple Entry",
+      "description": "1000/- is cover charge, redeemable at venue <br> Official Couple Entry pass for Jingle Bell Rock 1.0 at JVPD Grounds, Mumbai — valid for two guests (Music · Dance · Food).",
+      "priceInr": 3000,
+      "isPlaceholderPrice": false,
+      "totalInventory": 1250,
+      "soldCount": 0,
+      "reservedCount": 0,
+      "benefits": [
+        "Valid for 2 Guests (Couple Entry) via Main Gate / Gate 2",
+        "Access to Main Stage (The Imperial & Route 96) & Geodesic DJ Stage Dome",
+        "Central Illuminated Dance Floor, Bar & Food Counters Access",
+        "Instant Digital QR Verification & Official PDF Pass"
+      ],
+      "enabled": true,
+      "sortOrder": 1,
+      "updatedAt": "2026-11-23T08:47:23.121Z"
+    }
+  ],
+  "bookings": [],
+  "tickets": [],
+  "admins": [
+    "prathamkumar1703@gmail.com"
+  ]
+}
