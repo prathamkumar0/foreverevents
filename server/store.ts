@@ -1,6 +1,8 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import type {
   AdminOverviewPayload,
   BookingLineItem,
@@ -23,10 +25,16 @@ interface StoreData {
   admins: string[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const STORE_PATH = path.join(DATA_DIR, 'store.json');
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
+const LOCAL_DATA_DIR = path.resolve(process.cwd(), 'data');
+const LOCAL_STORE_PATH = path.join(LOCAL_DATA_DIR, 'store.json');
+const BUNDLED_STORE_PATH = path.resolve(MODULE_DIR, '..', 'data', 'store.json');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const TMP_STORE_PATH = path.join(os.tmpdir(), 'christmas-night-store.json');
 const RESERVATION_TTL_MS = 15 * 60 * 1000;
 
+let activeStorePath = IS_SERVERLESS ? TMP_STORE_PATH : LOCAL_STORE_PATH;
+let memoryStore: StoreData | null = null;
 let writeQueue: Promise<void> = Promise.resolve();
 
 function withLock<T>(fn: () => Promise<T>): Promise<T> {
@@ -38,11 +46,38 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
   return next;
 }
 
-function ensureStoreFile(): StoreData {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function findSeedStorePath(): string | null {
+  if (fs.existsSync(LOCAL_STORE_PATH)) return LOCAL_STORE_PATH;
+  if (fs.existsSync(BUNDLED_STORE_PATH)) return BUNDLED_STORE_PATH;
+  return null;
+}
+
+function writeJsonAtomic(filePath: string, data: StoreData): void {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
   }
-  if (!fs.existsSync(STORE_PATH)) {
+  const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(tmp, filePath);
+}
+
+function ensureStoreFile(): StoreData {
+  if (memoryStore) {
+    return memoryStore;
+  }
+
+  let parsed: StoreData | null = null;
+  if (fs.existsSync(activeStorePath)) {
+    parsed = JSON.parse(fs.readFileSync(activeStorePath, 'utf8')) as StoreData;
+  } else {
+    const seedPath = findSeedStorePath();
+    if (seedPath) {
+      parsed = JSON.parse(fs.readFileSync(seedPath, 'utf8')) as StoreData;
+    }
+  }
+
+  if (!parsed) {
     const initial: StoreData = {
       eventConfig: createInitialEventConfig(),
       ticketCategories: createInitialTicketCategories(),
@@ -50,13 +85,9 @@ function ensureStoreFile(): StoreData {
       tickets: [],
       admins: ['prathamkumar1703@gmail.com'],
     };
-    const tmp = `${STORE_PATH}.${process.pid}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(initial, null, 2), 'utf8');
-    fs.renameSync(tmp, STORE_PATH);
+    saveStoreFile(initial);
     return initial;
   }
-  const raw = fs.readFileSync(STORE_PATH, 'utf8');
-  const parsed = JSON.parse(raw) as StoreData;
 
   // Upgrade untouched initial template or old placeholder multi-tier config automatically
   const defaults = createInitialEventConfig();
@@ -95,16 +126,28 @@ function ensureStoreFile(): StoreData {
   if (!parsed.admins || parsed.admins.length === 0) {
     parsed.admins = ['prathamkumar1703@gmail.com'];
   }
+  memoryStore = parsed;
+  if (activeStorePath !== LOCAL_STORE_PATH && !fs.existsSync(activeStorePath)) {
+    saveStoreFile(parsed);
+  }
   return parsed;
 }
 
 function saveStoreFile(data: StoreData): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  memoryStore = data;
+  try {
+    writeJsonAtomic(activeStorePath, data);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (activeStorePath !== TMP_STORE_PATH && (code === 'EROFS' || code === 'EACCES' || code === 'EPERM')) {
+      activeStorePath = TMP_STORE_PATH;
+      try {
+        writeJsonAtomic(activeStorePath, data);
+      } catch {
+        // Keep in-memory state if temp storage is also unavailable
+      }
+    }
   }
-  const tmp = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
-  fs.renameSync(tmp, STORE_PATH);
 }
 
 function releaseExpiredReservationsInMemory(data: StoreData): boolean {

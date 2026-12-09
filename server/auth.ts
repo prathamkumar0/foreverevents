@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { NextFunction, Request, Response } from 'express';
 import { isAdminEmail } from './store.ts';
 
@@ -8,11 +9,24 @@ interface FirebaseAppletConfig {
   projectId: string;
 }
 
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
+
 function getFirebaseApiKey(): string {
-  const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-  const raw = fs.readFileSync(configPath, 'utf8');
-  const parsed = JSON.parse(raw) as FirebaseAppletConfig;
-  return parsed.apiKey;
+  const envKey = (process.env.FIREBASE_API_KEY || '').trim();
+  if (envKey) return envKey;
+
+  const candidates = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(MODULE_DIR, '..', 'firebase-applet-config.json'),
+  ];
+  for (const configPath of candidates) {
+    if (fs.existsSync(configPath)) {
+      const raw = fs.readFileSync(configPath, 'utf8');
+      const parsed = JSON.parse(raw) as FirebaseAppletConfig;
+      return parsed.apiKey;
+    }
+  }
+  throw new Error('Firebase configuration file not found.');
 }
 
 export interface AuthenticatedAdmin {
